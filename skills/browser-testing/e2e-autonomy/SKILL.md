@@ -57,7 +57,9 @@ Thinh does the step himself in the tab, through screen sharing. He does not send
 Never click the card or its Continue button. Only Thinh does that.
 
 ## Ask Thinh
-Use `ask-human` for what only Thinh can give: a missing vault item, or a decision. Do not ask for things you can find, retry, or decide yourself.
+Use `ask-human` for what only Thinh can **do** so the run can continue: add a missing vault item, or a step in the tab. Do not ask for things you can find, retry, or decide yourself.
+- A decision is not an `ask-human` question. If the choice is reversible, stays on this machine and breaks no written rule, decide it and write it down in your handoff. Otherwise use your tracker's blocker flow (e.g. a Needs Input state) and stop. Use `ask-human` for a decision only when the task has no tracker.
+- If your run has a hard time limit shorter than the 4-hour timeout, stop waiting well before it (e.g. at 45 min of a 60-min cap). Close the ask, then decide alone if a safe alternative exists, or move the question to the tracker.
 ```
 ask-human ask "<question>" --from <agent> [--ref ALG-123|url] --kind password|2fa|check|other
 ```
@@ -67,7 +69,7 @@ ask-human ask "<question>" --from <agent> [--ref ALG-123|url] --kind password|2f
   - Claude Code: the Bash timeout is 2 minutes by default. Pass `timeout: 300000` or use `--wait 100`.
   - Codex: commands up to 240 s run correctly.
   - pi and Yoplai subagents: the default is correct.
-- Loop `ask-human wait <id>` on 75 until 0 or 76. Do other unblocked work between calls.
+- Loop `ask-human wait <id>` on 75 until 0, 76, or your own wait limit. Do other unblocked work between calls.
 - Never use ask-human to announce a skip or to post "no reply needed".
 
 ## Park (on 76, or if you must stop)
