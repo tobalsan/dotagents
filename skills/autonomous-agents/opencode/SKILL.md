@@ -210,6 +210,12 @@ opencode stats
 opencode stats --days 7 --models anthropic/claude-sonnet-4
 ```
 
+## Programmatic integration (OpenCode 2.x)
+
+- `opencode acp` speaks ACP (JSON-RPC over stdio). Internally it spawns a private `opencode serve --stdio --port 0` child and translates ACP to the HTTP API, so each ACP connection is two processes (~0.65 GB RSS idle on macOS, v2.4.5). One connection can host many sessions.
+- `opencode serve` exposes the HTTP API; spec at `/openapi.json` (self-described "Experimental HttpApi", version 0.0.1). Clients: `@opencode/client` (HTTP), `@opencode/sdk` (in-process). The v1 SDK was `@opencode-ai/sdk`, renamed in v2, so expect API churn.
+- OpenBot (nightly-labs/openbot) drives OpenCode over ACP, not the HTTP server; its `docs/architecture/providers.md` lists OpenCode ACP quirks and workarounds.
+
 ## Pitfalls
 
 - Interactive `opencode` (TUI) sessions require a PTY. `opencode run` does NOT.

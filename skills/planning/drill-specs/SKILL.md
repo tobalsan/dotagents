@@ -37,6 +37,8 @@ Guidelines:
   - Test: if the user could answer part and leave the rest, you batched. Cut.
   - It's fine to batch questions when using interview-specific tools, since they usually present one question at a time anyway.
 - **Don't describe UI—mock it up.** When a question hinges on what the user sees, a rough HTML mockup settles an argument that three paragraphs would only prolong. Keep it throwaway-rough; it probes the goal, not the design.
+- **Chat turn shape (linted chats).** Recap the last decision in one sentence, give the next question's context in one or two, then the pick and the question as the final sentence. Stay at four sentences or fewer: a fifth "why" sentence is what usually breaks the five-sentence limit. Options and reasoning go in the topic plan, not the reply.
+- **Mark the simplest option as the suggested default.** Users who value simplicity often answer "whatever's simplest"; naming it up front saves them a round and lets them just confirm.
 - Ask non-obvious, probing questions—skip anything you can infer
 - Go deep on the current answer before moving on; let it reshape the next question
 - Challenge assumptions; surface the implicit intent behind a stated feature
