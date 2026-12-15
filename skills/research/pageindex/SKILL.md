@@ -5,7 +5,7 @@ description: Answer questions about a long PDF (report, book, manual, paper, con
 
 # PageIndex: ask a long PDF
 
-`scripts/pdfask` gives an answer with page numbers. The first question about a PDF makes the index (less than 1 minute for 300 pages). Later questions use the saved index and take about 10 to 20 seconds.
+`scripts/pdfask` gives an answer with page citations like `[report.pdf, p. 3]`. The first question about a PDF makes the index. Later questions use the saved index.
 
 ## Commands
 
@@ -27,11 +27,11 @@ scripts/pdfask list                            # indexed PDFs
 
 - Haiku makes the index, and Opus answers. Both run through Claude Code (`claude` must be logged in).
 - The index of each PDF is in `~/.local/share/pageindex`. Set `PDFASK_STORE` to use another folder.
-- The script finds a PDF by its file name. Two different PDFs with the same file name use the same index. Rename one of them before you index it.
-- The script uses the Python environment of the PageIndex checkout at `~/code/playground/pageindex`. Set `PAGEINDEX_REPO` to use another checkout.
+- The script finds a PDF by its content hash, so new indexes for different PDFs with the same name stay separate. Old indexes without a hash still match by file name.
+- `uv` installs PageIndex 0.8.12 on first run. No checkout or manual Python environment setup is needed.
 - Scanned PDFs (images with no text) do not work in local mode.
 
 ## Errors
 
 - `Not logged in`: tell the user to run `claude`, then `/login`.
-- `No such file ... .venv/bin/python`: in the checkout, run `uv venv && uv pip install -e ".[claude]"`.
+- `uv: not found`: install `uv` and make sure it is on `PATH`.
