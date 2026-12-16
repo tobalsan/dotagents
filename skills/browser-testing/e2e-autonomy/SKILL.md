@@ -74,7 +74,7 @@ ask-human ask "<question>" --from <agent> [--ref ALG-123|url] --kind password|2f
 
 ## Park (on 76, or if you must stop)
 ```
-ask-human park <id> --note-file note.md --runner <codex|claude|pi|yoplai-pi|...> --session <session or run id>
+ask-human park <id> --note-file note.md --runner <codex|claude|pi|mage-pi|...> --session <session or run id>
 ```
 note.md must have the lines `Doing:` `Done:` `Next:` `Blocker:`. The tool adds Where and Resume. Then run `buu end --keep <tabId>` (id from `buu status`) to keep the tab of the blocked step, and stop.
 - No linked issue: the park note is the full handoff.
@@ -82,5 +82,5 @@ note.md must have the lines `Doing:` `Done:` `Next:` `Blocker:`. The tool adds W
 - Never ask the same question in two places. If you wait on an issue, ask there only, not with ask-human.
 
 ## Resume
-`ask-human resume <id>` prints a resume prompt (handoff and Thinh's replies). For Yoplai runs, it also prints the `yoplai subagents resume …` command.
+`ask-human resume <id>` prints a resume prompt (handoff and Thinh's replies). For Mage runs, it also prints the `mage subagents resume …` command.
 `ask-human list [--status waiting|parked|answered]` shows open requests.
