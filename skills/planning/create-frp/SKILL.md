@@ -105,9 +105,8 @@ Once all three gates pass, write FRP using the template at [references/frp_templ
 
 Before writing, ask user where to save:
 1. **Workspace/repo** — `docs/frp/<slug>.md` in active workspace
-2. **AIHub project** — use `aihub/projects` skill
-3. **Linear comment** — if tied to a Linear issue, use `linctl comment update <COMMENT_ID> --body "..."`
-4. Custom path if user specifies
+2. **Linear comment** — if tied to a Linear issue, use `linctl comment update <COMMENT_ID> --body "..."`
+3. Custom path if user specifies
 
 Default to option 1 if unclear.
 

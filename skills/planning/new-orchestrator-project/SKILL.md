@@ -1,20 +1,20 @@
 ---
 name: new-orchestrator-project
-description: Bootstrap a new Linear <-> AIHub orchestrator project end-to-end. Use whenever the user wants to create, spin up, scaffold, or bootstrap a new orchestrator project, a new AIHub project, or a Linear project that the orchestrator daemon should poll — even if they only say "new orchestrator project", "set up a project for the daemon", "init-project", or name a project they want agents to start working on. Runs `aihub orchestrator init-project`, links the Linear project to an initiative and lead, then restarts and verifies the gateway so the daemon actually picks it up.
+description: Bootstrap a new Linear <-> Mage orchestrator project end-to-end. Use whenever the user wants to create, spin up, scaffold, or bootstrap a new orchestrator project, a new Mage project, or a Linear project that the orchestrator daemon should poll — even if they only say "new orchestrator project", "set up a project for the daemon", "init-project", or name a project they want agents to start working on. Runs `mage orchestrator init-project`, links the Linear project to an initiative and lead, then restarts and verifies the gateway so the daemon actually picks it up.
 ---
 
 # New Orchestrator Project
 
-Bootstrap a project so Linear and the AIHub orchestrator daemon are lined up: a Linear project, a local project folder, a `WORKFLOW.md`, the initiative/lead wiring, and a gateway restart so the daemon starts polling it.
+Bootstrap a project so Linear and the Mage orchestrator daemon are lined up: a Linear project, a local project folder, a `WORKFLOW.md`, the initiative/lead wiring, and a gateway restart so the daemon starts polling it.
 
-`aihub orchestrator init-project` does the heavy lifting but leaves three gaps this skill closes: it does **not** link an initiative, set a lead, or restart the gateway. Without the restart the daemon never sees the project (the projects list is read once at `start()`, not hot-reloaded).
+`mage orchestrator init-project` does the heavy lifting but leaves three gaps this skill closes: it does **not** link an initiative, set a lead, or restart the gateway. Without the restart the daemon never sees the project (the projects list is read once at `start()`, not hot-reloaded).
 
 ## Inputs
 
 Gather these before acting. Ask only for what's missing — infer sensible defaults.
 
 - **Project name** (required) — human-readable, e.g. `"Orchestrator Extension — Follow-ups"`. Becomes the Linear project name and the folder safename.
-- **Host** (default `ams`) — where aihub/the gateway runs. `ams` (or any non-local host) → run over SSH. `local`/`localhost` → run commands directly.
+- **Host** (default `ams`) — where Mage (the gateway) runs. `ams` (or any non-local host) → run over SSH. `local`/`localhost` → run commands directly.
 - **Initiative** (optional, default `AIHub`) — Linear initiative to link. Skip linking if the user says none.
 - **Lead** (optional, default the current user / `me`) — Linear project lead.
 - **Profile** (default `worker`) — subagent profile for `WORKFLOW.md`.
@@ -26,10 +26,10 @@ Gather these before acting. Ask only for what's missing — infer sensible defau
 Build the command, then run it on the target host:
 
 ```bash
-aihub orchestrator init-project "<name>" --profile <profile>
+mage orchestrator init-project "<name>" --profile <profile>
 ```
 
-It reads `extensions.orchestrator.projectsRoot` (default `~/projects`), creates the Linear project under the inferred team, creates `<projectsRoot>/<safename>`, writes `WORKFLOW.md` with `tracker.project_slug` set to the new project's `slugId`, and appends the folder to `extensions.orchestrator.projects` in `aihub.json`.
+It reads `extensions.orchestrator.projectsRoot` (default `~/projects`), creates the Linear project under the inferred team, creates `<projectsRoot>/<safename>`, writes `WORKFLOW.md` with `tracker.project_slug` set to the new project's `slugId`, and appends the folder to `extensions.orchestrator.projects` in `mage.json`.
 
 **Preconditions it enforces** (surface the error and stop if hit): the folder must not already exist, and no Linear project with the same name may already exist.
 
@@ -40,19 +40,19 @@ It reads `extensions.orchestrator.projectsRoot` (default `~/projects`), creates 
 Two gotchas, both real:
 
 - The plain `ssh` command is shadowed by kitty's ssh kitten and fails with `The SSH kitten is meant to run inside a kitty window`. **Use the real binary: `/usr/bin/ssh`.**
-- `aihub` (and `pnpm`) are not on the non-interactive PATH; they live in the login shell (fnm). **Run through a login shell** and strip the harmless `can't change option: zle` lines:
+- `mage` (and `pnpm`) are not on the non-interactive PATH; they live in the login shell (fnm). **Run through a login shell** and strip the harmless `can't change option: zle` lines:
 
 ```bash
-/usr/bin/ssh ams 'zsh -lic "aihub orchestrator init-project \"<name>\" --profile worker"' 2>&1 \
+/usr/bin/ssh ams 'zsh -lic "mage orchestrator init-project \"<name>\" --profile worker"' 2>&1 \
   | grep -v "can't change option: zle"
 ```
 
-If the global `aihub` is missing on the host, fall back to the repo runner:
-`/usr/bin/ssh ams 'cd ~/code/aihub && node_modules/.bin/tsx apps/gateway/src/cli/index.ts orchestrator init-project "<name>" --profile worker'`.
+If the global `mage` is missing on the host, fall back to the repo runner:
+`/usr/bin/ssh ams 'cd <mage platform repo> && node_modules/.bin/tsx apps/gateway/src/cli/index.ts orchestrator init-project "<name>" --profile worker'`.
 
 #### Running locally
 
-Run `aihub orchestrator init-project "<name>" --profile <profile>` directly — no SSH, no login-shell wrapper needed.
+Run `mage orchestrator init-project "<name>" --profile <profile>` directly — no SSH, no login-shell wrapper needed.
 
 ### 2. Link initiative + lead in Linear
 
@@ -71,10 +71,10 @@ The daemon reads its projects list once at startup, so the new project stays idl
 
 ```bash
 # remote
-/usr/bin/ssh ams 'zsh -lic "aihub gateway restart"' 2>&1 | grep -v "can't change option: zle"
-/usr/bin/ssh ams 'zsh -lic "aihub gateway status"'  2>&1 | grep -v "can't change option: zle"
+/usr/bin/ssh ams 'zsh -lic "mage gateway restart"' 2>&1 | grep -v "can't change option: zle"
+/usr/bin/ssh ams 'zsh -lic "mage gateway status"'  2>&1 | grep -v "can't change option: zle"
 # local
-aihub gateway restart && aihub gateway status
+mage gateway restart && mage gateway status
 ```
 
 `status` should report `running pid <n>`. Note the gateway API is on its own port (e.g. `4000`); the UI port (`3000`) returns HTML, so don't curl the UI port to check health.

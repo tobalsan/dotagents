@@ -68,7 +68,7 @@ ask-human ask "<question>" --from <agent> [--ref ALG-123|url] --kind password|2f
 - Each call blocks up to 240 s (`--wait` changes it) and prints a heartbeat line every 60 s. For each runner:
   - Claude Code: the Bash timeout is 2 minutes by default. Pass `timeout: 300000` or use `--wait 100`.
   - Codex: commands up to 240 s run correctly.
-  - pi and Yoplai subagents: the default is correct.
+  - pi and Mage subagents: the default is correct.
 - Loop `ask-human wait <id>` on 75 until 0, 76, or your own wait limit. Do other unblocked work between calls.
 - Never use ask-human to announce a skip or to post "no reply needed".
 
