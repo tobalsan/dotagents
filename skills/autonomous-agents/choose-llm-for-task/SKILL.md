@@ -32,7 +32,7 @@ Data: 22 Dec 2026. All scores are Artificial Analysis (AA) Intelligence Index **
 | Live research, recent sources, X | grok-4.7 (Grok CLI, high) | claude-opus-5-6 (medium, web search) | gemini-helium (high, Antigravity, web search) | Only Grok searches X; the other two search the web and found same-day news in a test. Grok is a weak reasoner (index 33): let it collect, and let Opus or Astra conclude |
 | Knowledge work (docs, office, workflows) | claude-opus-5-6 (high) | gpt-6.3-astra (xhigh) | gemini-4-neon (high, Antigravity) | Briefcase 1677 / 1687 / 1624; Opus costs a third less than Astra |
 | Writing, docs, PRDs | claude-opus-5-6 (high) | gpt-6.2-sol (medium) | gpt-6.3-astra (xhigh) | 5.6 writes shorter and can be too terse: ask for full detail when you need it. If the prose reads badly, rerun on claude-opus-5-5. No independent English prose score for 5.6 yet |
-| Typed decisions (yes/no, choice, score) | gemini-decision-2 | jev-1.16 | gpt-6-luna-decision | Return probabilities, not prose. See Decision models |
+| Typed decisions (yes/no, choice, score) | subq-snap-1.3 (OpenRouter) | gemini-decision-2 | jev-1.16 | Return probabilities, not prose. Snap scores 77 vs Gemini's 79 at a fifth of the price. Audio, video, PDF, or accuracy matters most → Gemini. Sensitive data → Gemini or Jev with `--zdr`; Snap has no ZDR route. To call one, use the `decision-models` skill |
 | Live voice | gemini-live-1 | gpt-live-1.2 | gemini-live-duplex-1 | API priced, outside every coding pool |
 
 ## Escalation ladder
@@ -141,7 +141,9 @@ Prices are per 1M tokens, input/output.
 - `glm-5.3-flash` — Cheap vision plus coding. `minimax-m3.1-flash`, `step-5`, `mimo-v2.6-flash`, `hy4-flash`, `qwen3.8-flash` — spares if the picks above are down. Keep MiMo sessions short: a mid-response cutoff bug is not confirmed fixed.
 - `beam-contributor`, `iceman-contributor-free` — Free, but they train on your prompts. Avoid.
 
-**Decision models** — Go cap $10. Call `https://opencode.ai/inference/go/systemone/v1/systemone`.
+**Decision models** — To call one, read `~/dotagents/skills/autonomous-agents/decision-models/SKILL.md`. It covers seven models, including SubQ Snap 1.3, through OpenRouter and the direct Gemini and Jev APIs, with a ready script. It does not use the Go route below.
+
+OpenCode Go route: cap $10. Call `https://opencode.ai/inference/go/systemone/v1/systemone`.
 - `gemini-decision-2` — $0.10/1M input, output free. 256k. Text, image, audio, video, PDF. Not ZDR.
 - `jev-1.16` — $0.021/1M through 31 Dec 2026, then $0.042. 64k. Text and image. ZDR.
 - `gpt-6-luna-decision` — $0.10/1M, $0.20 above 272k. 1.05M context.
