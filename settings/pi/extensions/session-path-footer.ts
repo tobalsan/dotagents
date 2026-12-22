@@ -90,7 +90,8 @@ export default function (pi: ExtensionAPI) {
 					if (cacheWrite) stats.push(`W${formatCount(cacheWrite)}`);
 					if (cost) stats.push(`$${cost.toFixed(3)}`);
 					const usage = ctx.getContextUsage();
-					if (usage) stats.push(`${usage.percent?.toFixed(1) ?? "?"}%/${formatCount(usage.contextWindow)}`);
+					if (usage)
+						stats.push(`${usage.tokens == null ? "?" : formatCount(usage.tokens)}/${formatCount(usage.contextWindow)}`);
 
 					let model = ctx.model?.id ?? "no-model";
 					if (ctx.model?.reasoning) model += ` • ${pi.getThinkingLevel()}`;
