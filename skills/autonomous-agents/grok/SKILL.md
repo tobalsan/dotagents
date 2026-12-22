@@ -528,6 +528,15 @@ Look for: idle composer (ready for input), mid-turn tool activity, permission pr
 10. Parallelize with **separate worktrees**, not one cwd.
 11. CI: `XAI_API_KEY` + `--always-approve` + `--output-format json` + `--no-auto-update`.
 
+## X/Twitter search (local setup)
+
+- Use the default `grok` command for X search. It is the 1.x CLI (`legacy-stable`/`stable` channel, grok.com sign-in), where `x_search` works. No wrapper script is needed.
+- Grok 2.x (`unified` channel, cursor.com sign-in) does not support X search: every call returns "X search is not available for this account", a known v2 bug. Do not run `grok update` to 2.x or switch to the `unified` channel. If `grok --version` shows 2.x, or that error comes back, ask Thinh to downgrade (`grok update --legacy-stable`, then `grok logout && grok login`).
+- Before a long X research run, do a quick check first: `cd $(mktemp -d) && grok -p 'Use x_search once for "Grok" and report the raw result' --always-approve --max-turns 4`. One search costs about $0.05.
+- An X search 429 (error 1015) usually clears after about a minute.
+- Treat "X search failed" or "not available for this account" in Grok output as a hard failure. Otherwise Grok quietly falls back to nitter mirrors and the result looks like X coverage when it is not.
+- Run Grok from a neutral cwd (e.g. `mktemp -d`), never from inside `/Users/agents/gordon`. Grok loads every AGENTS.md from the repo root down to the cwd, so inside the workspace it takes on Gordon's instructions and runs a full deep-research campaign (one X query once cost 23.6M tokens, 185 model calls and 12 minutes).
+
 ## Pitfalls & gotchas
 
 1. **Headless ignores piped stdin for the prompt** — use `$(…)` or `--prompt-file`.
