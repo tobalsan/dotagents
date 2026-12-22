@@ -2,7 +2,7 @@
 name: scout
 description: Fast codebase recon that returns compressed context for handoff
 tools: read, grep, find, ls, bash, write
-model: openai-codex/gpt-5.3-codex-spark
+model: openai-codex/gpt-6-luna
 output: context.md
 defaultProgress: true
 ---
